@@ -39,7 +39,7 @@ func broadcastTransactionSend(wallet *wallet.Wallet) {
 		balance, _ := wallet.Balance(senderStr)
 		balanceLabel.SetMarkup(
 			fmt.Sprintf("<span foreground='gray' size='small'>balance: %v, label: %v</span>",
-				balance, info.Label))
+				util.ChangeToString(balance), info.Label))
 	}
 
 	onAmountChanged := func() {
@@ -52,8 +52,8 @@ func broadcastTransactionSend(wallet *wallet.Wallet) {
 				util.ChangeToString(fee+amount), util.ChangeToString(fee)))
 	}
 	onSend := func() {
-		senderStr := senderEntry.GetActiveID()
-		receiverStr, _ := receiverEntry.GetText()
+		sender := senderEntry.GetActiveID()
+		receiver, _ := receiverEntry.GetText()
 		amountStr, _ := amountEntry.GetText()
 
 		amount, err := util.StringToChange(amountStr)
@@ -62,7 +62,7 @@ func broadcastTransactionSend(wallet *wallet.Wallet) {
 			return
 		}
 
-		trx, err := wallet.MakeSendTx(senderStr, receiverStr, amount)
+		trx, err := wallet.MakeSendTx(sender, receiver, amount)
 		if err != nil {
 			errorCheck(err)
 			return
@@ -75,7 +75,7 @@ To: <b>%v</b>
 Amount: <b>%v</b>
 Fee: <b>%v</b>
 
-	THIS ACTION IS NOT REVERSIBLE Do you want to continue?`, senderStr, receiverStr,
+	THIS ACTION IS NOT REVERSIBLE Do you want to continue?`, sender, receiver,
 			util.ChangeToString(amount), util.ChangeToString(trx.Fee()))
 
 		if showQuestionDialog(dlg, msg) {
