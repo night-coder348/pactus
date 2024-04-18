@@ -15,7 +15,7 @@ Each PAC is equivalent to 1,000,000,000 or 10<sup>9</sup> NanoPACs.
 <h2>Table of Contents</h2>
 
 <div id="toc-container">
-  <ul class=""> {{range .Files}} {{range .Services}}
+  <ul class="">{{range .Files}} {{range .Services}}
     <li> {{.Name}} Service
       <ul> {{$service_name := .FullName}} {{range .Methods}}
         <li>
@@ -23,10 +23,9 @@ Each PAC is equivalent to 1,000,000,000 or 10<sup>9</sup> NanoPACs.
           <span class="badge text-bg-primary">rpc</span> {{.Name}}</a>
         </li> {{end}}
       </ul>
-    </li>  {{end}} {{end}}
-
+    </li>{{end}} {{end}}
     <li>Messages and Enums
-      <ul> {{range .Files}} {{range .Messages}}
+      <ul>{{range .Files}} {{range .Messages}}
         <li>
           <a href="#{{.FullName}}">
             <span class="badge text-bg-secondary">msg</span> {{.LongName}}
@@ -37,8 +36,7 @@ Each PAC is equivalent to 1,000,000,000 or 10<sup>9</sup> NanoPACs.
           <a href="#{{.FullName}}">
             <span class="badge text-bg-info">enum</span> {{.LongName}}
           </a>
-        </li> {{end}} {{end}}
-
+        </li>{{end}} {{end}}
         <li>
           <a href="#scalar-value-types">Scalar Value Types</a>
         </li>
@@ -64,8 +62,8 @@ Each PAC is equivalent to 1,000,000,000 or 10<sup>9</sup> NanoPACs.
   <thead>
     <tr><td>Field</td><td>Type</td><td>Description</td></tr>
   </thead>
-  <tbody class="table-group-divider"> {{range .Fields}}
-    <tr>
+  <tbody class="table-group-divider">
+  {{range .Fields}}<tr>
       <td class="fw-bold">{{.Name}}</td>
       <td>{{.Label}}
         <a href="#{{.FullType}}">{{.LongType}}</a>
@@ -85,13 +83,11 @@ Each PAC is equivalent to 1,000,000,000 or 10<sup>9</sup> NanoPACs.
     <tr><td>Name</td><td>Number</td><td>Description</td></tr>
   </thead>
   <tbody class="table-group-divider">
-    {{range .Values}}
-      <tr>
+    {{range .Values}}<tr>
         <td class="fw-bold">{{.Name}}</td>
         <td>{{.Number}}</td>
         <td>{{.Description}}</td>
-      </tr>
-    {{end}}
+      </tr>{{end}}
   </tbody>
 </table> {{end}} {{end}}
 
